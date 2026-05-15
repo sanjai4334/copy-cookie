@@ -1,5 +1,4 @@
 import { MESSAGE_TYPES, type ExtensionMessage } from "./constants/messages";
-console.log("CONTENT SCRIPT LOADED");
 chrome.runtime.onMessage.addListener(async (message: ExtensionMessage) => {
     if (message.type === MESSAGE_TYPES.COPY_COOKIES) {
         await chrome.storage.local.set({ cookies: document.cookie });
